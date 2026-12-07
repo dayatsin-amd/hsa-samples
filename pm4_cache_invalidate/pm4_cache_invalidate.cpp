@@ -128,7 +128,7 @@ uint32_t BuildCacheInvalidate(const GfxVersion& v, const void* ptr, size_t size,
     pkt[1] = COHER_CNTL_SH_ICACHE_ACTION_ENA | COHER_CNTL_SH_KCACHE_ACTION_ENA |
              COHER_CNTL_TC_ACTION_ENA | COHER_CNTL_TC_WB_ACTION_ENA;
     size_dw = 7;
-  } else if (v.major == 12 && (v.minor == 5 || v.minor == 6)) {
+  } else if (v.major == 12 && v.minor >= 5) {
     // K$/V$ are maintained by dispatch on these parts; GCR_CNTL[9] is
     // reserved. Only invalidate I$ and GL2, and honor the range.
     pkt[7] = (ptr ? GCR_GLI_INV_RANGE : GCR_GLI_INV_ALL) |
